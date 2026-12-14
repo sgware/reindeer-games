@@ -68,7 +68,7 @@ The following pages will are also available:
 
 This game was originally created by [Stephen Ware](https://sgware.com) for a
 Christmas party in 2026. He also used this project as a way to explore
-programming with [Clause Code](https://claude.com/product/claude-code).
+programming with [Claude Code](https://claude.com/product/claude-code).
 
 The parts of this code written by the author are released under the
 [MIT License](license.txt). Because a significnat portion of the code and most
