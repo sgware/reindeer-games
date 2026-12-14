@@ -26,10 +26,10 @@ cd reindeer-games
 docker compose up --build
 ```
 
-Then open a web browser and nagivate to [localhost](http://localhost) to see the
+Then open a web browser and navigate to [localhost](http://localhost) to see the
 game running. This main page is where players join and play the game from.
 
-The following pages will are also available:
+The following pages are also available:
 - [Drink Menu](http://localhost/drinks.php): A menu of available drinks.
 - [Nice List](http://localhost/list.php): A list of players with the highest
   positive scores.
@@ -44,7 +44,7 @@ The following pages will are also available:
   and reset the database. Note there is no password, so any player can visit
 	this page if they know where to find it.
 - [Settings](http://localhost/settings.php): See the list of drinks, hidden
-  cardinal locations, achievements.
+  cardinal locations, and achievements.
 
 ## Project Structure
 
@@ -71,8 +71,8 @@ Christmas party in 2026. He also used this project as a way to explore
 programming with [Claude Code](https://claude.com/product/claude-code).
 
 The parts of this code written by the author are released under the
-[MIT License](license.txt). Because a significnat portion of the code and most
-of the art assets were created by Claude, the source and attriution of those
+[MIT License](license.txt). Because a significant portion of the code and most
+of the art assets were created by Claude, the source and attribution of those
 elements is unknown.
 
 ## Version History

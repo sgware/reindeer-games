@@ -52,7 +52,7 @@
         "achievements": [
             {
                 "name": "welcome",
-                "title": "Welcome to the party pal!",
+                "title": "Welcome to the party, pal!",
                 "description": "Start playing this game.",
                 "value": 1,
                 "time": 1797206040
@@ -170,7 +170,7 @@
         "achievements": [
             {
                 "name": "welcome",
-                "title": "Welcome to the party pal!",
+                "title": "Welcome to the party, pal!",
                 "description": "Start playing this game.",
                 "value": 1,
                 "time": 1797206100
@@ -268,7 +268,7 @@
         "achievements": [
             {
                 "name": "welcome",
-                "title": "Welcome to the party pal!",
+                "title": "Welcome to the party, pal!",
                 "description": "Start playing this game.",
                 "value": 1,
                 "time": 1797206190

@@ -9,7 +9,7 @@ foreach($settings['drinks'] as $drink) {
 	else
 		$nice[] = $drink;
 }
-// A function to print a drink at HTML.
+// A function to print a drink as HTML.
 function drink_to_html($drink) {
 	$string = '<li><div class="drink ' . $drink['name'] . '">';
 	$string .= '<span class="title">' . $drink['title'] . '</span>';

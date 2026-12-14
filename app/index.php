@@ -96,7 +96,7 @@ if($message != '') {
 		</header>
 		<main>
 			<h3>Have a Drink</h3>
-			<p>Claim each drink you have for points! Alcoholic drinks give you naughty points, and non-alcoholic drinks given you nice points. This game uses the honor system, so remember: he knows if you've been bad or good!</p>
+			<p>Claim each drink you have for points! Alcoholic drinks give you naughty points, and non-alcoholic drinks give you nice points. This game uses the honor system, so remember: he knows if you've been bad or good!</p>
 			<form method="GET">
 				<input type="hidden" name="player" value="<?php echo($player_name); ?>"/>
 				<select id="drink_select" name="drink" required>

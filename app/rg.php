@@ -6,7 +6,7 @@ const CARDINAL_GUESSES = 20;
 /**
  * Reads a JSON file, parses its contents, and returns it as an object. This
  * method acquires a read lock on the file, so it is safe to use even if other
- * processes read and write to the same file. If the file does not exsit, an
+ * processes read and write to the same file. If the file does not exist, an
  * empty JSON object is returned.
  */
 function safe_read_json_file(string $file): mixed {
@@ -224,7 +224,7 @@ function score_to_html($number) {
 		return '<span class="nice score">' . $number . ' points</span>';
 }
 
-// This map hold custom conditions for automatic achievements.
+// This map holds custom conditions for automatic achievements.
 $conditions = array();
 
 // Achievement: "Welcome to the party, pal!" (join game)
@@ -269,7 +269,7 @@ $conditions['cardinal+3'] = function($name) {
 	$correct = array_filter($database[$name]['cardinals'], fn($c) => $c['valid']);
 	return count($correct) >= 3;
 };
-// Achievement: "High Cardinality" (3 correct cardinals)
+// Achievement: "High Cardinality" (7 correct cardinals)
 $conditions['cardinal+7'] = function($name) {
 	global $database;
 	$correct = array_filter($database[$name]['cardinals'], fn($c) => $c['valid']);

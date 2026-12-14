@@ -133,7 +133,7 @@
 			]
 		},
 		{
-			"name": "on liqor shelf",
+			"name": "on liquor shelf",
 			"clues": [
 				"on booze shelf",
 				"in liquor shelf",
@@ -163,7 +163,7 @@
 		{
 			"name": "joy",
       "title": "Joy to the World",
-      "description": "Help with the dished.",
+      "description": "Help with the dishes.",
       "value": 2
 		},
 		{
@@ -204,7 +204,7 @@
 		},
 		{
 			"name": "welcome",
-      "title": "Welcome to the party pal!",
+      "title": "Welcome to the party, pal!",
       "description": "Start playing this game.",
       "value": 1
 		},
