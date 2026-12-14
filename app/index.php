@@ -79,6 +79,7 @@ if($message != '')
 				<input type="text" id="name_text" name="player" required/>
 				<button type="submit">Join</button>
 			</form>
+			<p>This app was hastily thrown together! There is no security. If you try to break it, you probably will. Please have fun and don't do that.</p>
 		</main>
 <?php } else { ?>
 		<!-- Player Page -->
