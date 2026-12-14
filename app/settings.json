@@ -1,0 +1,266 @@
+{
+  "drinks": [
+		{
+			"name": "sage",
+			"title": "Sage Against the Machine",
+			"description": "May your days be cranberry and bright!",
+			"value": 2,
+			"tags": [
+				"cold",
+				"nice"
+			]
+		},
+		{
+			"name": "siberian",
+			"title": "Trans-Siberian Orgeat",
+			"description": "A tropical twist on a Christmas mocktail.",
+			"value": 2,
+			"tags": [
+				"cold",
+				"nice"
+			]
+		},
+		{
+			"name": "minter",
+			"title": "Minter is Coming",
+			"description": "A hot, sweet taste of the Andes.",
+			"value": 2,
+			"tags": [
+				"hot",
+				"nice"
+			]
+		},
+		{
+			"name": "three",
+      "title": "Three Sages",
+      "description": "Follow this fruity star, so herbal and bright.",
+      "value": -2,
+			"tags": [
+				"cold",
+				"naughty"
+			]
+		},
+		{
+			"name": "noggy",
+			"title": "Noggy List",
+			"description": "A tequila twist on a Christmas classic.",
+			"value": -2,
+			"tags": [
+				"cold",
+				"naughty"
+			]
+		},
+		{
+			"name": "krampus",
+      "title": "Krampus on 34th Street",
+      "description": "A Manhattan riff Black Peter would love.",
+      "value": -2,
+			"tags": [
+				"cold",
+				"naughty"
+			]
+		},
+		{
+			"name": "terry",
+			"title": "Terry's Berry",
+			"description": "A smashing twist on a hot cocoa.",
+			"value": -2,
+			"tags": [
+				"hot",
+				"naughty"
+			]
+		},
+		{
+			"name": "mull",
+			"title": "Mull it Over",
+			"description": "A hint of spice that warms you inside and out.",
+			"value": -2,
+			"tags": [
+				"hot",
+				"naughty"
+			]
+		},
+		{
+			"name": "scotty",
+      "title": "The Hot Scotty",
+      "description": "A hot, sweet kilt-lifter with a hint of peat!",
+      "value": -2,
+			"tags": [
+				"hot",
+				"naughty"
+			]
+		}
+	],
+  "cardinals": [
+		{
+			"name": "in garland",
+			"clues": [
+				"on picture frame",
+				"above picture frame",
+				"on frame",
+				"above frame"
+			]
+		},
+		{
+			"name": "in christmas tree",
+			"clues": [
+				"in tree"
+			]
+		},
+		{
+			"name": "in santa hat",
+			"clues": [
+				"in red hat"
+			]
+		},
+		{
+			"name": "in swag bow",
+			"clues": [
+				"in bow",
+				"in red bow",
+				"in swag",
+				"on bow",
+				"on red bow",
+				"on swag"
+			]
+		},
+		{
+			"name": "in bookshelf",
+			"clues": [
+				"in book shelf",
+				"on bookshelf",
+				"on book shelf"
+			]
+		},
+		{
+			"name": "on liqor shelf",
+			"clues": [
+				"on booze shelf",
+				"in liquor shelf",
+				"in booze shelf"
+			]
+		},
+		{
+			"name": "on tv",
+			"clues": [
+				"above tv"
+			]
+		}
+  ],
+  "achievements": [
+		{
+			"name": "wreck",
+      "title": "Wreck the Halls",
+      "description": "Commit a party foul.",
+      "value": -2
+		},
+		{
+			"name": "goys",
+      "title": "Island of Misfit Goys",
+      "description": "Wish someone a happy Chanukah.",
+      "value": 1
+		},
+		{
+			"name": "joy",
+      "title": "Joy to the World",
+      "description": "Help with the dished.",
+      "value": 2
+		},
+		{
+			"name": "house",
+      "title": "All Through the House",
+      "description": "Look for cardinals in non-party rooms.",
+      "value": -2
+		},
+		{
+			"name": "rat",
+      "title": "Rat King Cole",
+      "description": "Try to cheat or report another person cheating.",
+      "value": -3
+		},
+		{
+			"name": "claws",
+      "title": "Mrs. Claws",
+      "description": "Get hissed at or swatted by the cat.",
+      "value": -2
+		},
+		{
+			"name": "check",
+      "title": "Checking it Twice",
+      "description": "Order off menu.",
+      "value": -1
+		},
+		{
+			"name": "shoot",
+      "title": "You'll Shoot Your Eye Out!",
+      "description": "Do a shot.",
+      "value": -2
+		},
+		{
+			"name": "angles",
+      "title": "Angles We Have Heard Are High",
+      "description": "Partake of an illicit substance.",
+      "value": -3
+		},
+		{
+			"name": "welcome",
+      "title": "Welcome to the party pal!",
+      "description": "Start playing this game.",
+      "value": 1
+		},
+		{
+			"name": "sleigh",
+      "title": "Guide my Sleigh Tonight",
+      "description": "Have two nice drinks.",
+      "value": 2
+		},
+		{
+			"name": "sips",
+      "title": "I Saw Three Sips",
+      "description": "Drink three unique nice drinks.",
+      "value": 3
+		},
+		{
+			"name": "nightcap",
+      "title": "Silent Nightcap",
+      "description": "Have two naughty drinks.",
+      "value": -1
+		},
+		{
+			"name": "spirits",
+      "title": "Three Spirits",
+      "description": "Drink three unique naughty drinks.",
+      "value": -3
+		},
+		{
+			"name": "mug",
+      "title": "Mug Chuggin",
+      "description": "Drink three unique hot drinks.",
+      "value": -1
+		},
+		{
+			"name": "cardinal+1",
+      "title": "Cardinal Directions",
+      "description": "Find your first cardinal.",
+      "value": 1
+		},
+		{
+			"name": "cardinal+3",
+      "title": "Three French Hens",
+      "description": "Find three cardinals.",
+      "value": 1
+		},
+		{
+			"name": "cardinal+7",
+      "title": "High Cardinality",
+      "description": "Find seven cardinals.",
+      "value": 2
+		},
+		{
+			"name": "cardinal-3",
+      "title": "Cardinal Sins",
+      "description": "Make three wrong guesses.",
+      "value": -2
+		}
+  ]
+}

@@ -1,0 +1,11 @@
+@font-face {
+  font-family: 'Wonderia';
+  src: url('Wonderia.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Wonderia';
+}

@@ -1,0 +1,8 @@
+services:
+  server:
+    image: reindeer-games
+    build: .
+    ports:
+      - "80:80"
+    volumes:
+      - ./app:/var/www/html

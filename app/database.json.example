@@ -1,0 +1,292 @@
+{
+    "Alice": {
+        "drinks": [
+            {
+                "name": "minter",
+                "title": "Minter is Coming",
+                "description": "A hot, sweet taste of the Andes.",
+                "value": 2,
+                "tags": [
+                    "hot",
+                    "nice"
+                ],
+                "time": 1797206047
+            },
+            {
+                "name": "sage",
+                "title": "Sage Against the Machine",
+                "description": "May your days be cranberry and bright!",
+                "value": 2,
+                "tags": [
+                    "cold",
+                    "nice"
+                ],
+                "time": 1797206081
+            },
+            {
+                "name": "minter",
+                "title": "Minter is Coming",
+                "description": "A hot, sweet taste of the Andes.",
+                "value": 2,
+                "tags": [
+                    "hot",
+                    "nice"
+                ],
+                "time": 1797206228
+            }
+        ],
+        "cardinals": [
+            {
+                "name": "in garland",
+                "valid": true
+            },
+            {
+                "name": "in christmas tree",
+                "valid": true
+            },
+            {
+                "name": "on couch",
+                "valid": false
+            }
+        ],
+        "achievements": [
+            {
+                "name": "welcome",
+                "title": "Welcome to the party pal!",
+                "description": "Start playing this game.",
+                "value": 1,
+                "time": 1797206040
+            },
+            {
+                "name": "cardinal+1",
+                "title": "Cardinal Directions",
+                "description": "Find your first cardinal.",
+                "value": 1,
+                "time": 1797206054
+            },
+            {
+                "name": "sleigh",
+                "title": "Guide my Sleigh Tonight",
+                "description": "Have two nice drinks.",
+                "value": 2,
+                "time": 1797206081
+            },
+            {
+                "name": "goys",
+                "title": "Island of Misfit Goys",
+                "description": "Wish someone a happy Chanukah.",
+                "value": 1,
+                "time": 1797206351
+            }
+        ]
+    },
+    "Bob": {
+        "drinks": [
+            {
+                "name": "krampus",
+                "title": "Krampus on 34th Street",
+                "description": "A Manhattan riff Black Peter would love.",
+                "value": -2,
+                "tags": [
+                    "cold",
+                    "naughty"
+                ],
+                "time": 1797206108
+            },
+            {
+                "name": "terry",
+                "title": "Terry's Berry",
+                "description": "A smashing twist on a hot cocoa.",
+                "value": -2,
+                "tags": [
+                    "hot",
+                    "naughty"
+                ],
+                "time": 1797206145
+            },
+            {
+                "name": "scotty",
+                "title": "The Hot Scotty",
+                "description": "A hot, sweet kilt-lifter with a hint of peat!",
+                "value": -2,
+                "tags": [
+                    "hot",
+                    "naughty"
+                ],
+                "time": 1797206157
+            },
+            {
+                "name": "minter",
+                "title": "Minter is Coming",
+                "description": "A hot, sweet taste of the Andes.",
+                "value": 2,
+                "tags": [
+                    "hot",
+                    "nice"
+                ],
+                "time": 1797206167
+            },
+            {
+                "name": "siberian",
+                "title": "Trans-Siberian Orgeat",
+                "description": "A tropical twist on a Christmas mocktail.",
+                "value": 2,
+                "tags": [
+                    "cold",
+                    "nice"
+                ],
+                "time": 1797206228
+            },
+            {
+                "name": "mull",
+                "title": "Mull it Over",
+                "description": "A hint of spice that warms you inside and out.",
+                "value": -2,
+                "tags": [
+                    "hot",
+                    "naughty"
+                ],
+                "time": 1797206242
+            }
+        ],
+        "cardinals": [
+            {
+                "name": "in toilet",
+                "valid": false
+            },
+            {
+                "name": "above front door",
+                "valid": false
+            },
+            {
+                "name": "on shelf",
+                "valid": false
+            },
+            {
+                "name": "in bookshelf",
+                "valid": true
+            }
+        ],
+        "achievements": [
+            {
+                "name": "welcome",
+                "title": "Welcome to the party pal!",
+                "description": "Start playing this game.",
+                "value": 1,
+                "time": 1797206100
+            },
+            {
+                "name": "cardinal-3",
+                "title": "Cardinal Sins",
+                "description": "Make three wrong guesses.",
+                "value": -2,
+                "time": 1797206129
+            },
+            {
+                "name": "cardinal+1",
+                "title": "Cardinal Directions",
+                "description": "Find your first cardinal.",
+                "value": 1,
+                "time": 1797206138
+            },
+            {
+                "name": "nightcap",
+                "title": "Silent Nightcap",
+                "description": "Have two naughty drinks.",
+                "value": -1,
+                "time": 1797206145
+            },
+            {
+                "name": "spirits",
+                "title": "Three Spirits",
+                "description": "Drink three unique naughty drinks.",
+                "value": -3,
+                "time": 1797206157
+            },
+            {
+                "name": "mug",
+                "title": "Mug Chuggin",
+                "description": "Drink three unique hot drinks.",
+                "value": -1,
+                "time": 1797206167
+            },
+            {
+                "name": "sleigh",
+                "title": "Guide my Sleigh Tonight",
+                "description": "Have two nice drinks.",
+                "value": 2,
+                "time": 1797206228
+            }
+        ]
+    },
+    "Clyde": {
+        "drinks": [
+            {
+                "name": "sage",
+                "title": "Sage Against the Machine",
+                "description": "May your days be cranberry and bright!",
+                "value": 2,
+                "tags": [
+                    "cold",
+                    "nice"
+                ],
+                "time": 1797206195
+            },
+            {
+                "name": "three",
+                "title": "Three Sages",
+                "description": "Follow this fruity star, so herbal and bright.",
+                "value": -2,
+                "tags": [
+                    "cold",
+                    "naughty"
+                ],
+                "time": 1797206199
+            },
+            {
+                "name": "three",
+                "title": "Three Sages",
+                "description": "Follow this fruity star, so herbal and bright.",
+                "value": -2,
+                "tags": [
+                    "cold",
+                    "naughty"
+                ],
+                "time": 1797206252
+            }
+        ],
+        "cardinals": [
+            {
+                "name": "in garland",
+                "valid": true
+            },
+            {
+                "name": "on tv",
+                "valid": true
+            }
+        ],
+        "achievements": [
+            {
+                "name": "welcome",
+                "title": "Welcome to the party pal!",
+                "description": "Start playing this game.",
+                "value": 1,
+                "time": 1797206190
+            },
+            {
+                "name": "nightcap",
+                "title": "Silent Nightcap",
+                "description": "Have two naughty drinks.",
+                "value": -1,
+                "time": 1797206252
+            },
+            {
+                "name": "cardinal+1",
+                "title": "Cardinal Directions",
+                "description": "Find your first cardinal.",
+                "value": 1,
+                "time": 1797206256
+            }
+        ]
+    }
+}
