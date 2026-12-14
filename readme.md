@@ -8,9 +8,10 @@ also as an exercise in programming with
 
 > [!WARNING]
 > This game is free and open source for anyone who wants to use it, but be
-> warned: it is not secure and relies on the honor system! Also, it was
-> partially vibe-coded by Claude, so the quality and reliability of the code is
-> uncertain. Install and play this game at your own risk!
+> warned: it is not secure and relies on the honor system! It was hastily
+> prototyped by a human and then vibe-coded by Claude, so the quality and
+> reliability of the code is uncertain. Install and play this game at your own
+> risk!
 
 ## Download and Run
 
@@ -66,7 +67,7 @@ The following pages are also available:
 - [app/styles](app/styles): All CSS stylesheets and fonts are stored here.
 - [app/scripts](app/scripts): All JavaScript is stored here.
 
-## Authorship License
+## Authorship and License
 
 This game was originally created by [Stephen Ware](https://sgware.com) for a
 Christmas party in 2026. He also used this project as a way to explore
