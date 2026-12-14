@@ -52,7 +52,9 @@ The following pages are also available:
   Docker Compose configurations.
 - [app](app): All files for the web game are here.
 - [app/update.sh](app/update.sh): A Unix shell script to delete the current
-  version of this project and download the latest version from GitHub.
+  version of this project and download the latest version from GitHub. This
+	script recursively deletes and replaces all files in the directory from which
+	it is run, so only run it from the directory that contains `index.php`.
 - [app/settings.json](app/settings.json): Modify this file to change the drink
   menu, hidden cardinal locations, or achievements.
 - [app/database.json](app/database.json): Data for all players is stored in this
