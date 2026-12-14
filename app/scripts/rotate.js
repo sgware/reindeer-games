@@ -11,7 +11,7 @@ let rotateIndex = 0;
 
 // Rotate regularly.
 setInterval(() => {
-	rotateFrame = document.getElementById("rotate_frame");
+	const rotateFrame = document.getElementById("rotate_frame");
 	if(rotateFrame != null) {
 		rotateIndex = (rotateIndex + 1) % rotatePages.length;
 		rotateFrame.src = rotatePages[rotateIndex];

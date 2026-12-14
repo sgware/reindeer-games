@@ -9,6 +9,6 @@
 		<script src="scripts/rotate.js" defer></script>
 	</head>
 	<body style="margin:0px;padding:0px;height:100%;overflow:hidden;">
-		<iframe id="rotate_frame" src="drinks.php" style="width:100vw;height:100vh;display:block;border:none;"/>
+		<iframe id="rotate_frame" src="drinks.php" style="width:100vw;height:100vh;display:block;border:none;"></iframe>
 	</body>
 </html>
