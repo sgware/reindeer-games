@@ -61,7 +61,7 @@ if($modified) {
 		<header>
 			<h1>Admin Tools</h1>
 		</header>
-		<body>
+		<main>
 			<h2>Grant Achievements</h2>
 			<form method="GET">
 				<button type="submit">Grant</button>
@@ -121,6 +121,6 @@ foreach($database as $player_name => $player) {
 				<input type="hidden" name="reset"/>
 				<button type="submit">Reset Database</button>
 			</form>
-		</body>
+		</main>
 	</body>
 </html>
