@@ -17,11 +17,12 @@ usort($achievements, fn($a1, $a2) => $a2['time'] <=> $a1['time']);
 	<head>
 		<title>Achievements</title>
 		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
 		<script src="scripts/rg.js" defer></script>
 	</head>
-	<body>
+	<body class="display">
 		<header>
 			<h1>Achievements</h1>
 		</header>

@@ -53,6 +53,7 @@ if($modified) {
 	<head>
 		<title>Admin Tools</title>
 		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
 		<script src="scripts/rg.js" defer></script>
@@ -62,6 +63,7 @@ if($modified) {
 			<h1>Admin Tools</h1>
 		</header>
 		<main>
+			<section class="card">
 			<h2>Grant Achievements</h2>
 			<form method="GET">
 				<button type="submit">Grant</button>
@@ -80,11 +82,14 @@ foreach($settings['achievements'] as $achievement)
 ?>
 				</select>
 			</form>
+			</section>
+			<section class="card green">
 			<h2>Modify Players</h2>
-			<p>Click on a player's name to play as them. From a player's page, you can claim drinks and make hidden cardinal guesses.</p>
+			<p class="hint">Click on a player's name to play as them. From a player's page, you can claim drinks and make hidden cardinal guesses.</p>
 <?php
 // List every player.
 foreach($database as $player_name => $player) {
+	echo("\t\t\t<div class=\"player\">\n");
 	echo("\t\t\t<h3><a href=\"index.php?player=" . $player_name . "\">" . $player_name . "</a>: " . score_to_html(get_score($player_name)) . "</h3>\n");
 	// List player drinks.
 	foreach($player['drinks'] as $drink) {
@@ -113,14 +118,18 @@ foreach($database as $player_name => $player) {
 		$string .= "</form>\n";
 		echo($string);
 	}
+	echo("\t\t\t</div>\n");
 }
 ?>
+			</section>
+			<section class="card danger">
 			<h2>Reset Database</h2>
 			<p>Danger: This will remove all current data. It cannot be undone.</p>
 			<form method="GET">
 				<input type="hidden" name="reset"/>
 				<button type="submit">Reset Database</button>
 			</form>
+			</section>
 		</main>
 	</body>
 </html>

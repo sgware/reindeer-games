@@ -61,11 +61,12 @@ if($message != '')
 	<head>
 		<title>Reindeer Games</title>
 		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
 		<script src="scripts/rg.js" defer></script>
 	</head>
-	<body>
+	<body class="player-page">
 <?php if($player_name == null) { ?>
 		<!-- Sign Up Form -->
 		<header>
@@ -98,6 +99,7 @@ if($message != '') {
 ?>
 		</header>
 		<main>
+			<section class="card">
 			<h3>Have a Drink</h3>
 			<p>Claim each drink you have for points! Alcoholic drinks give you naughty points, and non-alcoholic drinks give you nice points. This game uses the honor system, so remember: he knows if you've been bad or good!</p>
 			<form method="GET">
@@ -111,6 +113,8 @@ foreach($settings['drinks'] as $drink)
 				</select>
 				<button type="submit">Claim Drink</button>
 			</form>
+			</section>
+			<section class="card green">
 			<h3>Find Hidden Cardinals</h3>
 			<p>There are tiny cardinals hidden in the rooms where the party is happening! If you find one, type the location below. A location is always a preposition like "in" or "on" followed by one or two words. For example, "above front door" would be a valid guess. Each correct guess gives you a nice point, but each wrong guess gives you a naughty point.</p>
 			<form method="GET">
@@ -119,10 +123,14 @@ foreach($settings['drinks'] as $drink)
 				<input type="text" id="cardinal_text" name="clue" required/>
 				<button type="submit">Submit Clue</button>
 			</form>
-			<p>You have <?php echo(get_remaining_cardinal_guesses($player_name)); ?> guesses left.</p>
+			<p class="hint">You have <?php echo(get_remaining_cardinal_guesses($player_name)); ?> guesses left.</p>
+			</section>
 		</main>
 		<footer>
+			<section class="card score-banner">
 			<h2>Your Score: <?php echo(score_to_html(get_score($player_name))); ?></h2>
+			</section>
+			<section class="card">
 			<h3>Your Drinks</h3>
 			<ol class="drinks">
 <?php
@@ -132,8 +140,10 @@ foreach($drinks as $drink)
 	echo("\t\t\t\t<li><div class=\"drink " . $drink['name'] . "\"><span class=\"title\">" . $drink['title'] . "</span> " . score_to_html($drink['value']) . "</div></li>\n");
 ?>
 			</ol>
+			</section>
+			<section class="card green">
 			<h3>Cardinals</h3>
-			<p>Cardinals found:</p>
+			<p class="subheading">Cardinals found:</p>
 			<ol class="valid cardinals">
 <?php
 // List all valid cardinals in reverse order.
@@ -143,7 +153,7 @@ foreach($cardinals as $cardinal)
 		echo("\t\t\t\t<li><div class=\"cardinal\"><span class=\"title\">" . $cardinal['name'] . "</span></div></li>\n");
 ?>
 			</ol>
-			<p>Wrong guesses:</p>
+			<p class="subheading">Wrong guesses:</p>
 			<ol class="invalid cardinals">
 <?php
 // List all invalid cardinals in reverse order.
@@ -153,6 +163,8 @@ foreach($cardinals as $cardinal)
 		echo("\t\t\t\t<li><div class=\"cardinal\"><span class=\"title\">" . $cardinal['name'] . "</span></div></li>\n");
 ?>
 			</ol>
+			</section>
+			<section class="card">
 			<h3>Your Achievements</h3>
 			<ol class="achievements">
 <?php
@@ -162,6 +174,7 @@ foreach($achievements as $achievement)
 	echo("\t\t\t\t<li><div class=\"achievement " . $achievement['name'] . "\"><span class=\"title\">" . $achievement['title'] . "</span> <span class=\"description\">" . $achievement['description'] . "</span> " . score_to_html($achievement['value']) . "</div></li>\n");
 ?>
 			</ol>
+			</section>
 		</footer>
 <?php } ?>
 	</body>

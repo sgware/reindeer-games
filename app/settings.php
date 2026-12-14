@@ -5,6 +5,7 @@ include('rg.php');
 	<head>
 		<title>Settings</title>
 		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
 		<script src="scripts/rg.js" defer></script>
@@ -15,6 +16,7 @@ include('rg.php');
 			<p>Modify <tt>settings.json</tt> to change these settings.</p>
 		</header>
 		<main>
+			<section class="card">
 			<h2>Drinks</h2>
 			<ol class="drinks">
 <?php
@@ -36,6 +38,8 @@ foreach($settings['drinks'] as $drink) {
 }
 ?>
 			</ol>
+			</section>
+			<section class="card green">
 			<h2>Cardinals</h2>
 			<ol class="cardinals">
 <?php
@@ -50,6 +54,8 @@ foreach($settings['cardinals'] as $cardinal) {
 }
 ?>
 			</ol>
+			</section>
+			<section class="card">
 			<h2>Achievements</h2>
 			<ol class="achievements">
 <?php
@@ -64,6 +70,7 @@ foreach($settings['achievements'] as $achievement) {
 }
 ?>
 			</ol>
+			</section>
 		</main>
 	</body>
 </html>
