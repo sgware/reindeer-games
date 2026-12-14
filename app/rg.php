@@ -224,6 +224,95 @@ function score_to_html($number) {
 		return '<span class="nice score">' . $number . ' points</span>';
 }
 
+/**
+ * Returns the URL of a card's background image. Images are kept in the images
+ * folder and named after the thing they show (for example, "images/welcome.svg"
+ * for an achievement or "images/drink-sage.svg" for a drink). Any of several
+ * image types can be used. If there is no image, the fallback is used instead.
+ */
+function card_image($file_name, $fallback) {
+	foreach(['svg', 'png', 'jpg', 'jpeg', 'webp'] as $extension) {
+		if(is_file('images/' . $file_name . '.' . $extension))
+			return 'images/' . rawurlencode($file_name) . '.' . $extension;
+	}
+	return 'images/' . $fallback;
+}
+
+/**
+ * Returns the URL of the background image for an achievement, or the generic
+ * "images/unknown.svg" if it has no image.
+ */
+function achievement_image($name) {
+	return card_image($name, 'unknown.svg');
+}
+
+/**
+ * Returns the URL of the background image for a drink, or the generic
+ * "images/drink-unknown.svg" if it has no image. Drink images start with
+ * "drink-" so they never mix up with achievement images.
+ */
+function drink_image($name) {
+	return card_image('drink-' . $name, 'drink-unknown.svg');
+}
+
+/**
+ * Indents every line of some HTML by a number of tab stops, so that HTML made
+ * by PHP lines up neatly with the HTML around it.
+ */
+function indent($html, $tabs) {
+	return preg_replace('/^(?=.)/m', str_repeat("\t", $tabs), $html);
+}
+
+/**
+ * Returns an achievement as an HTML card with its background image. If a
+ * player name is given, the card says that player has achieved it.
+ * Otherwise, the card shows the achievement's description.
+ */
+function achievement_to_html($achievement, $player_name = null) {
+	$string = '<div class="achievement picture-card ' . $achievement['name'] . '"';
+	$string .= ' style="background-image: url(\'' . achievement_image($achievement['name']) . '\');">' . "\n";
+	if($player_name != null)
+		$string .= "\t" . '<span class="player">' . $player_name . '</span> has achieved' . "\n";
+	$string .= "\t" . '<span class="title">' . $achievement['title'] . '</span>' . "\n";
+	if($player_name == null && isset($achievement['description']))
+		$string .= "\t" . '<span class="description">' . $achievement['description'] . '</span>' . "\n";
+	$string .= "\t" . score_to_html($achievement['value']) . "\n";
+	$string .= '</div>';
+	return $string;
+}
+
+/**
+ * Returns a drink as an HTML card with its background image. If tags is true,
+ * the drink's tags are shown too.
+ */
+function drink_to_html($drink, $tags = false) {
+	$string = '<div class="drink picture-card ' . $drink['name'] . '"';
+	$string .= ' style="background-image: url(\'' . drink_image($drink['name']) . '\');">' . "\n";
+	$string .= "\t" . '<span class="title">' . $drink['title'] . '</span>' . "\n";
+	$string .= "\t" . '<span class="description">' . $drink['description'];
+	if($tags)
+		$string .= ' <span class="tags">(' . implode(', ', $drink['tags']) . ')</span>';
+	$string .= '</span>' . "\n";
+	$string .= "\t" . score_to_html($drink['value']) . "\n";
+	$string .= '</div>';
+	return $string;
+}
+
+/**
+ * Returns a guessed cardinal location as HTML.
+ */
+function cardinal_to_html($cardinal) {
+	return "<div class=\"cardinal\">\n\t<span class=\"title\">" . $cardinal['name'] . "</span>\n</div>";
+}
+
+/**
+ * Returns some HTML wrapped in a list item, with the HTML indented one more
+ * tab stop than the list item.
+ */
+function list_item($html) {
+	return "<li>\n" . indent($html, 1) . "\n</li>";
+}
+
 // This map holds custom conditions for automatic achievements.
 $conditions = array();
 
@@ -297,10 +386,8 @@ function check_achievements($name) {
 		if($condition != null && !has_achievement($name, $achievement['name']) && $condition($name)) {
 			$achievement['time'] = time();
 			$database[$name]['achievements'][] = $achievement;
-			$message .= '<p class="message">You earned a new achievement: ';
-			$message .= '<span class="title">' . $achievement['title'] . '</span> ';
-			$message .= score_to_html($achievement['value']);
-			$message .= "</p>\n";
+			$message .= "<p class=\"message\">You earned a new achievement!</p>\n";
+			$message .= achievement_to_html($achievement) . "\n";
 		}
 	}
 	if($message == '')

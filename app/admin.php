@@ -56,7 +56,7 @@ if($modified) {
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
-		<script src="scripts/rg.js" defer></script>
+		<link rel="stylesheet" href="styles/admin.css"/>
 	</head>
 	<body>
 		<header>
@@ -64,71 +64,63 @@ if($modified) {
 		</header>
 		<main>
 			<section class="card">
-			<h2>Grant Achievements</h2>
-			<form method="GET">
-				<button type="submit">Grant</button>
-				<select name="player">
+				<h2>Grant Achievements</h2>
+				<form method="GET">
+					<button type="submit">Grant</button>
+					<select name="player">
 <?php
 // List all players.
 foreach($database as $player_name => $player)
-	echo("\t\t\t\t\t<option value=\"" . $player_name . "\">" . $player_name . "</option>\n");
+	echo("\t\t\t\t\t\t<option value=\"" . $player_name . "\">" . $player_name . "</option>\n");
 ?>
-				</select>
-				<select name="add-achievement">
+					</select>
+					<select name="add-achievement">
 <?php
 // List all achievements.
 foreach($settings['achievements'] as $achievement)
-	echo("\t\t\t\t\t<option value=\"" . $achievement['name'] . "\">" . $achievement['title'] . "</option>\n");
+	echo("\t\t\t\t\t\t<option value=\"" . $achievement['name'] . "\">" . $achievement['title'] . "</option>\n");
 ?>
-				</select>
-			</form>
+					</select>
+				</form>
 			</section>
 			<section class="card green">
-			<h2>Modify Players</h2>
-			<p class="hint">Click on a player's name to play as them. From a player's page, you can claim drinks and make hidden cardinal guesses.</p>
+				<h2>Modify Players</h2>
+				<p class="hint">Click on a player's name to play as them. From a player's page, you can claim drinks and make hidden cardinal guesses.</p>
 <?php
+// Returns a small form with a button that removes something from a player.
+function remove_form($player_name, $field, $value, $label) {
+	$string = "<form method=\"GET\">\n";
+	$string .= "\t" . '<input type="hidden" name="player" value="' . $player_name . "\"/>\n";
+	$string .= "\t" . '<input type="hidden" name="' . $field . '" value="' . $value . "\"/>\n";
+	$string .= "\t" . '<button type="submit">' . $label . "</button>\n";
+	$string .= "</form>";
+	return $string;
+}
 // List every player.
 foreach($database as $player_name => $player) {
-	echo("\t\t\t<div class=\"player\">\n");
-	echo("\t\t\t<h3><a href=\"index.php?player=" . $player_name . "\">" . $player_name . "</a>: " . score_to_html(get_score($player_name)) . "</h3>\n");
+	$string = "<div class=\"player\">\n";
+	$string .= "\t<h3><a href=\"index.php?player=" . $player_name . "\">" . $player_name . "</a>: " . score_to_html(get_score($player_name)) . "</h3>\n";
 	// List player drinks.
-	foreach($player['drinks'] as $drink) {
-		$string = "\t\t\t<form method=\"GET\">";
-		$string .= '<input type="hidden" name="player" value="' . $player_name . '"/>';
-		$string .= '<input type="hidden" name="remove-drink" value="' . $drink['name'] . '"/>';
-		$string .= '<button type="submit">Remove drink "' . $drink['title'] . '"</button>';
-		$string .= "</form>\n";
-		echo($string);
-	}
+	foreach($player['drinks'] as $drink)
+		$string .= indent(remove_form($player_name, 'remove-drink', $drink['name'], 'Remove drink "' . $drink['title'] . '"'), 1) . "\n";
 	// List hidden cardinal guesses.
-	foreach($player['cardinals'] as $cardinal) {
-		$string = "\t\t\t<form method=\"GET\">";
-		$string .= '<input type="hidden" name="player" value="' . $player_name . '"/>';
-		$string .= '<input type="hidden" name="remove-cardinal" value="' . $cardinal['name'] . '"/>';
-		$string .= '<button type="submit">Remove cardinal guess "' . $cardinal['name'] . '" (' . ($cardinal['valid'] ? 'correct' : 'incorrect') . ')</button>';
-		$string .= "</form>\n";
-		echo($string);
-	}
+	foreach($player['cardinals'] as $cardinal)
+		$string .= indent(remove_form($player_name, 'remove-cardinal', $cardinal['name'], 'Remove cardinal guess "' . $cardinal['name'] . '" (' . ($cardinal['valid'] ? 'correct' : 'incorrect') . ')'), 1) . "\n";
 	// List achievements.
-	foreach($player['achievements'] as $achievement) {
-		$string = "\t\t\t<form method=\"GET\">";
-		$string .= '<input type="hidden" name="player" value="' . $player_name . '"/>';
-		$string .= '<input type="hidden" name="remove-achievement" value="' . $achievement['name'] . '"/>';
-		$string .= '<button type="submit">Remove achievement "' . $achievement['title'] . '"</button>';
-		$string .= "</form>\n";
-		echo($string);
-	}
-	echo("\t\t\t</div>\n");
+	foreach($player['achievements'] as $achievement)
+		$string .= indent(remove_form($player_name, 'remove-achievement', $achievement['name'], 'Remove achievement "' . $achievement['title'] . '"'), 1) . "\n";
+	$string .= "</div>";
+	echo(indent($string, 4) . "\n");
 }
 ?>
 			</section>
 			<section class="card danger">
-			<h2>Reset Database</h2>
-			<p>Danger: This will remove all current data. It cannot be undone.</p>
-			<form method="GET">
-				<input type="hidden" name="reset"/>
-				<button type="submit">Reset Database</button>
-			</form>
+				<h2>Reset Database</h2>
+				<p>Danger: This will remove all current data. It cannot be undone.</p>
+				<form method="GET">
+					<input type="hidden" name="reset"/>
+					<button type="submit">Reset Database</button>
+				</form>
 			</section>
 		</main>
 	</body>

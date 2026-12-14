@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Rotating display (rotate.php)
+   Loaded after rg.css.
+   ========================================================================== */
+
+body.rotate {
+	margin: 0;
+	padding: 0;
+	max-width: none;
+	height: 100vh;
+	overflow: hidden;
+}
+
+/* Two frames are stacked on top of each other. The new page fades in over
+   the old one, and then the old one is hidden. */
+body.rotate iframe {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100vw;
+	height: 100vh;
+	border: none;
+	opacity: 0;
+	z-index: 0;
+	transition: opacity 0s 1.5s;
+}
+
+body.rotate iframe.front {
+	opacity: 1;
+	z-index: 1;
+	transition: opacity 1.5s;
+}

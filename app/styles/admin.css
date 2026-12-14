@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Admin page (admin.php)
+   Loaded after rg.css.
+   ========================================================================== */
+
+.player + .player {
+	border-top: 1px dashed var(--line);
+	padding-top: 0.75rem;
+	margin-top: 0.5rem;
+}
+
+.player h3 {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.player h3 .score {
+	font-size: 0.6em;
+}
+
+.player form {
+	display: inline-flex;
+	margin: 0 0.3rem 0.4rem 0;
+}
+
+.player form button {
+	font-size: 0.85rem;
+	font-weight: 600;
+	padding: 0.35rem 0.8rem;
+	color: var(--ink);
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: none;
+	text-align: left;
+}
+
+.player form button:hover {
+	border-color: var(--red);
+	color: var(--red);
+}
+
+.card.danger {
+	border: 2px dashed var(--red);
+	border-top: 6px solid var(--red);
+}

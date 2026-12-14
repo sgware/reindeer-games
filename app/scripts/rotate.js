@@ -9,11 +9,22 @@ const rotatePages = [
 // The index of the currently displayed page.
 let rotateIndex = 0;
 
+// There are two frames stacked on top of each other. The next page loads in
+// the hidden frame, then fades in over the current one.
+let rotateFront = 0;
+
 // Rotate regularly.
 setInterval(() => {
-	const rotateFrame = document.getElementById("rotate_frame");
-	if(rotateFrame != null) {
+	const frames = document.querySelectorAll("body.rotate iframe");
+	if(frames.length == 2) {
 		rotateIndex = (rotateIndex + 1) % rotatePages.length;
-		rotateFrame.src = rotatePages[rotateIndex];
+		const oldFrame = frames[rotateFront];
+		rotateFront = 1 - rotateFront;
+		const newFrame = frames[rotateFront];
+		newFrame.onload = () => {
+			newFrame.classList.add("front");
+			oldFrame.classList.remove("front");
+		};
+		newFrame.src = rotatePages[rotateIndex];
 	}
 }, 10000);

@@ -1,7 +1,8 @@
 /* ==========================================================================
    Reindeer Games stylesheet
-   One shared stylesheet for every page. Colors and fonts are defined once as
+   The shared styles used by every page. Colors and fonts are defined once as
    variables below, so the whole look can be tweaked from the top of the file.
+   Styles used by only some pages are in the other files in this folder.
    ========================================================================== */
 
 /* Mountains of Christmas by Tart Workshop (Apache License 2.0). */
@@ -300,219 +301,105 @@ ol.invalid.cardinals .title {
 	font-weight: normal;
 }
 
-/* ---------- Player page ---------- */
+/* ---------- Picture cards ---------- */
 
-/* Pop-up style messages after claiming a drink or guessing a cardinal. */
-.messages {
-	background: var(--gold-light);
+/* Achievements and drinks are shown as wide cards with a background picture from the
+   images folder. The art sits on the right side of each picture, and the text
+   stays as HTML on the left over a dark fade, so it reads well over any
+   picture. */
+ol.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+	gap: 0.6rem;
+}
+
+.picture-card {
+	position: relative;
+	isolation: isolate;
+	aspect-ratio: 6 / 1; /* Grows taller if the text needs more room. */
+	display: flex;
+	flex-wrap: wrap;
+	align-content: flex-end;
+	align-items: baseline;
+	gap: 0 0.35em;
+	padding: 0.4rem 24% 0.4rem 0.9rem;
+	color: #fff;
+	text-align: left;
+	background-color: var(--green);
+	background-size: cover;
+	background-position: center right;
 	border: 3px solid var(--gold);
 	border-radius: var(--radius);
 	box-shadow: var(--shadow);
-	padding: 1rem 1.25rem;
-	margin: 0 0 0.5rem;
-	text-align: center;
-	animation: pop 0.35s ease-out;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+	transition: transform 0.15s;
 }
 
-.messages .message {
-	font-size: 1.1rem;
-	margin: 0 0 0.6rem;
-}
-
-.messages .message .title {
-	font-weight: 700;
-}
-
-.messages form {
-	justify-content: center;
-	margin: 0;
-}
-
-.messages button {
-	background: linear-gradient(var(--green-light), var(--green));
-	box-shadow: 0 3px 0 var(--green-dark);
-}
-
-@keyframes pop {
-	from { transform: scale(0.9); opacity: 0; }
-	to { transform: scale(1); opacity: 1; }
-}
-
-/* The big score banner. */
-.card.score-banner {
-	text-align: center;
-	background: linear-gradient(135deg, var(--red), var(--red-dark));
-	border-top: none;
-}
-
-.score-banner h2 {
-	color: var(--cream);
-	margin: 0;
-}
-
-.score-banner .score {
-	font-size: 0.6em;
-	border: 2px solid rgba(255, 255, 255, 0.6);
-}
-
-.subheading {
-	font-weight: 700;
-	margin: 0.75rem 0 0.25rem;
-}
-
-/* ---------- Admin page ---------- */
-
-.player + .player {
-	border-top: 1px dashed var(--line);
-	padding-top: 0.75rem;
-	margin-top: 0.5rem;
-}
-
-.player h3 {
+/* Cards in the same row of a grid are the same height. */
+ol.cards > li {
 	display: flex;
-	align-items: center;
-	flex-wrap: wrap;
-	gap: 0.5rem;
+	min-width: 0;
 }
 
-.player h3 .score {
-	font-size: 0.6em;
+ol.cards > li > .picture-card {
+	flex: 1;
+	min-width: 0;
+	width: 100%;
+	border-bottom: 3px solid var(--gold);
+	align-items: baseline;
+	gap: 0 0.35em;
+	padding: 0.4rem 24% 0.4rem 0.9rem;
 }
 
-.player form {
-	display: inline-flex;
-	margin: 0 0.3rem 0.4rem 0;
+.picture-card:hover {
+	transform: translateY(-2px);
 }
 
-.player form button {
-	font-size: 0.85rem;
-	font-weight: 600;
-	padding: 0.35rem 0.8rem;
-	color: var(--ink);
-	background: #fff;
-	border: 1px solid var(--line);
-	box-shadow: none;
-	text-align: left;
+/* A dark fade on the left of the picture, behind the text. */
+.picture-card::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	background: linear-gradient(to right, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0) 75%);
 }
 
-.player form button:hover {
-	border-color: var(--red);
-	color: var(--red);
+.picture-card .title {
+	order: 2;
+	font-family: var(--heading-font);
+	font-size: 1.4em;
+	line-height: 1.05;
+	color: var(--gold-light);
 }
 
-.card.danger {
-	border: 2px dashed var(--red);
-	border-top: 6px solid var(--red);
+.picture-card .description {
+	flex-basis: 100%;
+	order: 3;
+	color: #fff;
+	font-style: italic;
+	font-size: 0.9em;
 }
 
-/* ---------- Display pages (drink menu, lists, achievements) ---------- */
-
-/* These pages are shown on a big screen by rotate.php, so their text grows
-   with the width of the screen while staying readable on phones. */
-body.display {
-	max-width: none;
-	padding: 1rem 3vw 2rem;
-	font-size: clamp(1rem, 1.5vw, 2.2rem);
-}
-
-body.display h1 {
-	font-size: clamp(2.6rem, 6vw, 7rem);
-	margin: 0.1em 0 0.3em;
-}
-
-body.display h2 {
-	font-size: 1.8em;
-}
-
-body.display > main {
-	max-width: 60em;
-	margin-left: auto;
-	margin-right: auto;
-}
-
-/* Side by side columns on wide screens: nice and naughty drinks. */
-main.columns {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
-	gap: 1.5em;
-	align-items: start;
-}
-
-body.display > main.columns {
-	max-width: 80em;
-}
-
-main.columns > .card {
-	margin: 0;
-}
-
-/* Number the nice and naughty lists like a leaderboard. */
-ol.players {
-	counter-reset: rank;
-}
-
-ol.players > li > div {
-	font-size: 1.2em;
-}
-
-ol.players > li > div::before {
-	counter-increment: rank;
-	content: counter(rank);
-	display: inline-grid;
-	place-items: center;
-	width: 1.8em;
-	height: 1.8em;
-	border-radius: 50%;
-	font-size: 0.85em;
+.picture-card .player {
+	color: #fff;
 	font-weight: 700;
-	color: var(--ink);
-	background: var(--line);
 }
 
-ol.players > li:nth-child(1) > div::before {
-	background: var(--gold);
+/* An empty item that starts a new line, so the title always goes below
+   "Player has achieved". */
+.picture-card::after {
+	content: "";
+	flex-basis: 100%;
+	order: 1;
 }
 
-ol.players > li:nth-child(2) > div::before {
-	background: #d0d4d8;
-}
-
-ol.players > li:nth-child(3) > div::before {
-	background: #d99a6c;
-}
-
-/* The naughty list gets a darker, redder background. */
-html:has(body.naughty-list) {
-	background:
-		radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.10) 0 2px, transparent 3px) 0 0 / 90px 90px,
-		radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.07) 0 1.5px, transparent 2.5px) 0 0 / 60px 60px,
-		linear-gradient(160deg, #6e1420 0%, #2a070c 70%) fixed;
-	background-color: #2a070c;
-}
-
-/* Achievements feed. */
-body.display ol.achievements .player {
-	font-weight: 700;
-	color: var(--green);
-}
-
-body.display ol.achievements .title {
-	color: var(--red);
-}
-
-/* ---------- Rotating display ---------- */
-
-body.rotate {
-	margin: 0;
-	padding: 0;
-	max-width: none;
-	height: 100vh;
-	overflow: hidden;
-}
-
-body.rotate iframe {
-	display: block;
-	width: 100vw;
-	height: 100vh;
-	border: none;
+/* The score sits right after the title, so it never covers the picture. */
+.picture-card > .score {
+	order: 2;
+	align-self: center;
+	margin: 0 0 0 0.2em;
+	font-size: 0.75em;
+	border: 2px solid rgba(255, 255, 255, 0.8);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }

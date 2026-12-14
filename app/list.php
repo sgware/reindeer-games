@@ -24,22 +24,24 @@ else {
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
-		<script src="scripts/rg.js" defer></script>
+		<link rel="stylesheet" href="styles/display.css"/>
+		<link rel="stylesheet" href="styles/list.css"/>
 	</head>
 	<body class="display <?php echo(strtolower($type)); ?>-list">
 		<header>
+			<img class="mascot" src="images/list-<?php echo(strtolower($type)); ?>.svg" alt=""/>
 			<h1><?php echo($type); ?> List</h1>
 		</header>
-		<main>
+		<main class="scroll">
 			<ol class="players">
 <?php
 // List all players.
 foreach($list as $player_name => $score) {
-	$string = "\t\t\t\t<li><div class=\"player\">";
-	$string .= '<span class="title">' . $player_name . '</span> ';
-	$string .= score_to_html($score);
-	$string .= "</div></li>\n";
-	echo($string);
+	$string = "<div class=\"player\">\n";
+	$string .= "\t" . '<span class="title">' . $player_name . "</span>\n";
+	$string .= "\t" . score_to_html($score) . "\n";
+	$string .= "</div>";
+	echo(indent(list_item($string), 4) . "\n");
 }
 ?>
 			</ol>

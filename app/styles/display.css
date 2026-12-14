@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Big screen pages (drinks.php, list.php, achievements.php)
+   These pages are shown on a TV by rotate.php. Loaded after rg.css.
+   ========================================================================== */
+
+/* These pages are shown on a big screen by rotate.php, so their text grows
+   with the width of the screen while staying readable on phones. */
+body.display {
+	max-width: none;
+	padding: 1rem 3vw 2rem;
+	font-size: clamp(1rem, 1.5vw, 2.2rem);
+}
+
+body.display h1 {
+	font-size: clamp(2.6rem, 6vw, 7rem);
+	margin: 0.1em 0 0.3em;
+}
+
+body.display h2 {
+	font-size: 1.8em;
+}
+
+body.display > main {
+	max-width: 60em;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+/* Side by side columns on wide screens: nice and naughty drinks. */
+main.columns {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr));
+	gap: 1.5em;
+	align-items: start;
+}
+
+body.display > main.columns {
+	max-width: 80em;
+}
+
+main.columns > .card {
+	margin: 0;
+}
+
+/* On the big screen, show the cards without the cream background behind them. */
+body.display > main:has(> ol.cards) {
+	background: none;
+	box-shadow: none;
+	border: none;
+	padding: 0;
+	max-width: none;
+}
+
+body.display ol.cards {
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 14em), 1fr));
+	gap: 1em;
+}
+
+body.display .picture-card {
+	font-size: 0.58em;
+	padding-right: 22%;
+}
+
+/* The achievements page shows its cards in a single column. */
+body.display > main > ol.achievements.cards {
+	grid-template-columns: 1fr;
+	max-width: 26em;
+	margin: 0 auto;
+	gap: 0.6em;
+}
+
+body.display > main > ol.achievements.cards .picture-card {
+	font-size: 0.7em;
+}

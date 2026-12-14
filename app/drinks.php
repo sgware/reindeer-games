@@ -9,15 +9,6 @@ foreach($settings['drinks'] as $drink) {
 	else
 		$nice[] = $drink;
 }
-// A function to print a drink as HTML.
-function drink_to_html($drink) {
-	$string = '<li><div class="drink ' . $drink['name'] . '">';
-	$string .= '<span class="title">' . $drink['title'] . '</span>';
-	$string .= ' <span class="description">' . $drink['description'] . '</span>';
-	$string .= ' ' . score_to_html($drink['value']);
-	$string .= '</div></li>';
-	return $string;
-}
 ?><!DOCTYPE html>
 <html lang="en">
 	<head>
@@ -26,7 +17,8 @@ function drink_to_html($drink) {
 		<meta name="viewport" content="width=device-width, initial-scale=1"/>
 		<link rel="icon" type="image/png" href="images/favicon.png"/>
 		<link rel="stylesheet" href="styles/rg.css"/>
-		<script src="scripts/rg.js" defer></script>
+		<link rel="stylesheet" href="styles/display.css"/>
+		<script src="scripts/scroll.js" defer></script>
 	</head>
 	<body class="display">
 		<header>
@@ -34,24 +26,24 @@ function drink_to_html($drink) {
 		</header>
 		<main class="columns">
 			<section class="card green">
-			<h2>Nice Drinks</h2>
-			<ol class="nice drinks">
+				<h2>Nice Drinks</h2>
+				<ol class="nice drinks cards">
 <?php
 // List all nice drinks.
 foreach($nice as $drink)
-	echo("\t\t\t\t" . drink_to_html($drink) . "\n");
+	echo(indent(list_item(drink_to_html($drink)), 5) . "\n");
 ?>
-			</ol>
+				</ol>
 			</section>
 			<section class="card">
-			<h2>Naughty Drinks</h2>
-			<ol class="naughty drinks">
+				<h2>Naughty Drinks</h2>
+				<ol class="naughty drinks cards">
 <?php
 // List all naughty drinks.
 foreach($naughty as $drink)
-	echo("\t\t\t\t" . drink_to_html($drink) . "\n");
+	echo(indent(list_item(drink_to_html($drink)), 5) . "\n");
 ?>
-			</ol>
+				</ol>
 			</section>
 		</main>
 	</body>

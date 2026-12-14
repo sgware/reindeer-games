@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Player page (index.php)
+   Loaded after rg.css.
+   ========================================================================== */
+
+/* ---------- Player page ---------- */
+
+/* Pop-up style messages after claiming a drink or guessing a cardinal. */
+.messages {
+	background: var(--gold-light);
+	border: 3px solid var(--gold);
+	border-radius: var(--radius);
+	box-shadow: var(--shadow);
+	padding: 1rem 1.25rem;
+	margin: 0 0 0.5rem;
+	text-align: center;
+	animation: pop 0.35s ease-out;
+}
+
+.messages .message {
+	font-size: 1.1rem;
+	margin: 0 0 0.6rem;
+}
+
+.messages .message .title {
+	font-weight: 700;
+}
+
+.messages form {
+	justify-content: center;
+	margin: 0;
+}
+
+.messages button {
+	background: linear-gradient(var(--green-light), var(--green));
+	box-shadow: 0 3px 0 var(--green-dark);
+}
+
+@keyframes pop {
+	from { transform: scale(0.9); opacity: 0; }
+	to { transform: scale(1); opacity: 1; }
+}
+
+/* The big score banner. */
+.card.score-banner {
+	text-align: center;
+	background: linear-gradient(135deg, var(--red), var(--red-dark));
+	border-top: none;
+}
+
+.score-banner h2 {
+	color: var(--cream);
+	margin: 0;
+}
+
+.score-banner .score {
+	font-size: 0.6em;
+	border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.subheading {
+	font-weight: 700;
+	margin: 0.75rem 0 0.25rem;
+}
+
+/* A newly earned achievement pops up as a card in the message box. */
+.messages .picture-card {
+	margin: 0 0 0.8rem;
+	animation: pop 0.5s ease-out;
+}
