@@ -36,6 +36,8 @@ if($clue != null) {
 				$message .= "<p>You already guessed that!</p>\n";
 		}
 	}
+	if($message == '' && get_remaining_cardinal_guesses($player_name) <= 0)
+		$message .= "<p class=\"message\">Sorry, but you have used all your guesses!</p>\n";
 	if($message == '') {
 		$database[$player_name]['cardinals'][] = $result;
 		if($result['valid']) {
