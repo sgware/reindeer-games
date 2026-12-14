@@ -25,8 +25,9 @@ if($drink_name != null) {
 }
 // Check if a cardinal has been found.
 $clue = $_GET['clue'] ?? null;
+if($clue != null)
+	$clue = strtolower(trim(preg_replace('/\s+/', ' ', $clue)));
 if($clue != null) {
-	$clue = strtolower($clue);
 	$result = get_cardinal($clue);
 	foreach($player['cardinals'] as $cardinal) {
 		if($cardinal['name'] == $result['name']) {
