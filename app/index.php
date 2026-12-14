@@ -1,4 +1,4 @@
-<?
+<?php
 include('rg.php');
 // Get the player's name, if it was given.
 $player_name = $_GET['player'] ?? null;
