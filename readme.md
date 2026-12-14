@@ -77,5 +77,6 @@ elements is unknown.
 
 ## Version History
 
+- Version 0.6.0: Small bugs and typos found and fixed automatically be Claude.
 - Version 0.5.0: Original prototype, with all code written by hand by the human
   author.
