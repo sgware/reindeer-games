@@ -34,7 +34,7 @@ if($clue != null) {
 			if($result['valid'])
 				$message .= "<p class=\"message\">You already found that cardinal!</p>\n";
 			else
-				$message .= "<p>You already guessed that!</p>\n";
+				$message .= "<p class=\"message\">You already guessed that!</p>\n";
 		}
 	}
 	if($message == '' && get_remaining_cardinal_guesses($player_name) <= 0)
