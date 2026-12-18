@@ -93,57 +93,101 @@
 	],
   "cardinals": [
 		{
-			"name": "in garland",
+			"name": "on pendant light",
 			"clues": [
-				"on picture frame",
-				"above picture frame",
-				"on frame",
-				"above frame"
+				"on pendant lamp",
+				"on hanging light",
+				"on hanging lamp",
+				"on light",
+				"on lamp"
 			]
 		},
 		{
 			"name": "in christmas tree",
 			"clues": [
-				"in tree"
+				"inside christmas tree",
+				"in tree",
+				"inside tree",
+				"on tree branch",
+				"on branch"
 			]
 		},
 		{
 			"name": "in santa hat",
 			"clues": [
-				"in red hat"
+				"in red hat",
+				"on santa hat",
+				"on red hat",
+				"in hat",
+				"on hat"
 			]
 		},
 		{
-			"name": "in swag bow",
+			"name": "in garland",
 			"clues": [
-				"in bow",
-				"in red bow",
-				"in swag",
-				"on bow",
-				"on red bow",
-				"on swag"
+				"on garland",
+				"inside garland",
+				"on picture frame",
+				"on frame",
+				"above picture frame",
+				"above frame"
 			]
 		},
 		{
-			"name": "in bookshelf",
+			"name": "among bottles",
 			"clues": [
-				"in book shelf",
-				"on bookshelf",
-				"on book shelf"
+				"among liquor bottles",
+				"with liquor bottles",
+				"behind liquor bottles",
+				"on liquor shelf",
+				"next to bottles",
+				"with bottles",
+				"behind bottles"
 			]
 		},
 		{
-			"name": "on liquor shelf",
+			"name": "on lego poinsettia",
 			"clues": [
-				"on booze shelf",
-				"in liquor shelf",
-				"in booze shelf"
+				"in lego poinsettia",
+				"on poinsettia",
+				"in poinsettia",
+				"on lego poinsetta",
+				"in lego poinsettia",
+				"on poinsetta",
+				"in poinsetta"
 			]
 		},
 		{
-			"name": "on tv",
+			"name": "with board games",
 			"clues": [
-				"above tv"
+				"on game shelf",
+				"next to games",
+				"among board games",
+				"with games"
+			]
+		},
+		{
+			"name": "under christmas card",
+			"clues": [
+				"among christmas cards",
+				"in christmas card",
+				"on window sill",
+				"on sill",
+				"next to cards",
+				"under card",
+				"in card"
+			]
+		},
+		{
+			"name": "on curtain rod",
+			"clues": [
+				"under curtain rod",
+				"on curtain",
+				"in curatin",
+				"above window",
+				"on drape",
+				"in drape",
+				"above window"
 			]
 		}
   ],
